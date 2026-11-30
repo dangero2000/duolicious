@@ -26,7 +26,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { TOP_NAV_BAR_HEIGHT, TopNavBar } from '../top-nav-bar';
 import { STATUS_BAR_SPACER_EXTRA_HEIGHT } from '../status-bar-spacer';
 import { LogoActivityIndicator } from '../logo/logo-activity-indicator';
-import { ChatMessage, TypingIndicator } from './chat-message';
+import { ChatAnnouncer, ChatMessage, TypingIndicator } from './chat-message';
 import { DefaultText } from '../default-text';
 import {
   Message,
@@ -1091,6 +1091,7 @@ const ConversationScreen = ({navigation, route}: NativeStackScreenProps<RootPara
                 personUuid={personUuid}
                 avatarUuid={photoUuid}
               />
+              <ChatAnnouncer personUuid={personUuid} name={name} />
             </View>
           </ScrollView>
         }

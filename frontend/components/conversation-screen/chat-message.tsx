@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useRef,
   useState,
 } from 'react';
 import {
@@ -915,7 +916,67 @@ const TypingIndicator = ({
   );
 };
 
+const ChatAnnouncer = ({
+  personUuid,
+  name,
+}: {
+  personUuid: string
+  name: string | undefined
+}) => {
+  const [announcement, setAnnouncement] = useState({ id: 0, text: '' });
+  const typingUntil = useRef(0);
+
+  useEffect(() => {
+    const announce = (text: string) =>
+      setAnnouncement(({ id }) => ({ id: id + 1, text }));
+
+    return onReceiveMessage(
+      (message: Message) => {
+        const sender = name ?? 'Someone';
+
+        if (message.type === 'typing') {
+          if (Date.now() > typingUntil.current) {
+            announce(`${sender} is typing`);
+          }
+          typingUntil.current = Date.now() + 5000;
+          return;
+        }
+
+        typingUntil.current = 0;
+
+        if (message.fromCurrentUser) {
+          return;
+        }
+
+        if (message.type === 'chat-audio') {
+          announce(`${sender} sent a voice message`);
+        } else if (isGifUrl(message.text)) {
+          announce(`${sender} sent a GIF`);
+        } else {
+          announce(`${sender}: ${message.text}`);
+        }
+      },
+      personUuid
+    );
+  }, [personUuid, name]);
+
+  return (
+    <View aria-live="polite" style={styles.announcer}>
+      {!!announcement.text &&
+        <DefaultText key={announcement.id}>{announcement.text}</DefaultText>
+      }
+    </View>
+  );
+};
+
 const styles = StyleSheet.create({
+  announcer: {
+    position: 'absolute',
+    width: 1,
+    height: 1,
+    overflow: 'hidden',
+    opacity: 0,
+  },
   typingIndicatorContainer: {
     paddingLeft: 10,
     paddingRight: 10,
@@ -935,6 +996,7 @@ const styles = StyleSheet.create({
 });
 
 export {
+  ChatAnnouncer,
   ChatMessage,
   FormattedText,
   TypingIndicator,
