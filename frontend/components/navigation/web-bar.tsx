@@ -251,6 +251,7 @@ const WebBar = ({state, navigation, tabBarStyle, descriptors}: WebBarProps) => {
 
   return (
     <ScrollView
+      role="navigation"
       style={{
         height: '100%',
         backgroundColor: railColor(appThemeName),

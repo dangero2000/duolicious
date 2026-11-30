@@ -163,7 +163,7 @@ function WebNavigator<Navigation>({
           })}
         </View>
         {hasRightPane &&
-          <View style={[RIGHT_PANE_STYLE, { height: '100%' }]}>
+          <View role="complementary" style={[RIGHT_PANE_STYLE, { height: '100%' }]}>
             <RightPanel routeName={state.routes[state.index]?.name}/>
           </View>
         }

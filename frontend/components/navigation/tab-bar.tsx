@@ -143,6 +143,7 @@ const TabBar = ({state, descriptors, navigation}: {
 
   return (
     <View
+      role="navigation"
       style={{
         justifyContent: 'center',
         alignItems: 'center',

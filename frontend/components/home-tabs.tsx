@@ -14,6 +14,7 @@ import { VisitorsTab } from './visitors-tab';
 import { useIsWebLoggedOut } from '../events/signed-in-user';
 import { isMobile } from '../util/util';
 import { LockedTab } from './locked-tab';
+import { MainLayout } from './navigation/main-layout';
 
 const Tab = isMobile() ? createBottomTabNavigator() : createWebNavigator();
 
@@ -28,6 +29,7 @@ const HomeTabs = () => {
         animation: 'shift',
       }}
       tabBar={(props: BottomTabBarProps) => <TabBar {...props} />}
+      screenLayout={MainLayout}
 
       // Without this, tabs appear blank about 5% of the time when switching
       // between them. ChatGPT suggests the react-native-screens and

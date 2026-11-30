@@ -90,6 +90,7 @@ const WebBarFooter = ({
 }: WebBarFooterProps) => {
   return (
     <div
+      role="contentinfo"
       style={{
         width: '100%',
         marginLeft: '15px',

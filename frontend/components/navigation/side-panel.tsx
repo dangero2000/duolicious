@@ -38,7 +38,11 @@ const SidePanelLayout = ({ left, right, style, onColumnLeft, children }: {
         layout.height > 0 && onColumnLeft(layout.width))}
     >
       {left &&
-        <View style={[styles.panel, styles.leftPanel]} pointerEvents="box-none">
+        <View
+          role={left === true ? undefined : 'complementary'}
+          style={[styles.panel, styles.leftPanel]}
+          pointerEvents="box-none"
+        >
           {left}
         </View>
       }
@@ -51,7 +55,11 @@ const SidePanelLayout = ({ left, right, style, onColumnLeft, children }: {
       pointerEvents="box-none"
     >
       {right &&
-        <View style={[styles.panel, styles.rightPanel]} pointerEvents="box-none">
+        <View
+          role={right === true ? undefined : 'complementary'}
+          style={[styles.panel, styles.rightPanel]}
+          pointerEvents="box-none"
+        >
           {right}
         </View>
       }

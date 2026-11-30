@@ -21,6 +21,7 @@ import { ProspectProfileScreen } from './components/prospect-profile-screen/pros
 import { GalleryScreen } from './components/gallery-screen';
 import { GlobalBackButton } from './components/global-back-button';
 import { InviteScreen, WelcomeScreen } from './components/welcome-screen';
+import { MainLayout } from './components/navigation/main-layout';
 import { useInboxStats } from './chat/application-layer/hooks/inbox-stats';
 import { ColorPickerModal } from './components/modal/color-picker-modal/color-picker-modal';
 import { GifPickerModal } from './components/modal/gif-picker-modal';
@@ -152,16 +153,19 @@ const App = () => {
               >
                 <Stack.Screen
                   name="Welcome"
-                  component={WelcomeScreen} />
+                  component={WelcomeScreen}
+                  layout={MainLayout} />
                 <Stack.Screen
                   name="Home"
                   component={HomeTabs} />
                 <Stack.Screen
                   name="Conversation Screen"
-                  component={ConversationScreen} />
+                  component={ConversationScreen}
+                  layout={MainLayout} />
                 <Stack.Screen
                   name="Prospect Profile Screen"
-                  component={ProspectProfileScreen} />
+                  component={ProspectProfileScreen}
+                  layout={MainLayout} />
                 <Stack.Screen
                   name="Gallery Screen"
                   component={GalleryScreen}
@@ -172,6 +176,7 @@ const App = () => {
                 <Stack.Screen
                   name="Invite Screen"
                   component={InviteScreen}
+                  layout={MainLayout}
                   options={{ title: 'Invitation' }} />
               </Stack.Navigator>
               <ClubHosts/>
